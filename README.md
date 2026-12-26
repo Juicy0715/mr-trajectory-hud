@@ -1,7 +1,8 @@
 # MR_Trajectory_HUD — MR 智能车轨迹 HUD 系统
 
 把 RoboSense Helios 16P 激光雷达、摄像头、CAN 总线和 Quest 3 头显串起来的一套实车 MR（混合现实）系统：
-车辆周围目标的三维位置、规划轨迹线和实时车速，被实时渲染进驾驶员的头显画面。
+规划轨迹线和实时车速被实时渲染进驾驶员的头显画面；两次 YOLO 识别（头显投屏 + 车载相机）
+配合激光雷达深度，持续校准轨迹线的俯仰与高度，让轨迹线尽量贴合真实地面。
 
 
 ## 系统架构
@@ -13,12 +14,12 @@ flowchart LR
     subgraph PY["Python 中枢 (python/)"]
         P1["进程1 投屏抓图<br/>YOLO 定位 + 俯仰角纠偏"]
         P2["进程2 键盘调参<br/>五次多项式轨迹规划 80 点"]
-        P3["进程3 摄像头 YOLO 找车<br/>三维坐标计算"]
+        P3["进程3 摄像头 YOLO 找车<br/>贴地校准坐标计算"]
     end
     subgraph UNITY["Unity / Quest 3 头显 (unity/) MR 渲染"]
         U1["Line.cs 轨迹线渲染<br/>HUD 跟随 / 钉地"]
         U2["Speed.cs 车速显示"]
-        U3["LiDARSimpleTracker.cs<br/>目标预警框"]
+        U3["LiDARSimpleTracker.cs<br/>贴地校准参考点"]
         U4["Quest3CameraTCP.cs<br/>相机画面回传"]
     end
     CAN -- "UDP 50009 车速" --> P2
@@ -26,7 +27,7 @@ flowchart LR
     P1 -- "UDP 50007 俯仰角" --> P2
     P2 -- "TCP 50001 轨迹线" --> U1
     P2 -- "TCP 50002 车速" --> U2
-    P3 -- "UDP 5005 目标3D坐标" --> U3
+    P3 -- "UDP 5005 校准参考点3D坐标" --> U3
     U4 -- "TCP 50000 相机画面" --> P1
 ```
 
@@ -35,7 +36,7 @@ flowchart LR
 ### `python/` — 中枢调度（最新模块化版）
 - `main.py`：多进程主程序。进程1 截取头显投屏、YOLO 定位目标并计算俯仰角纠偏；
   进程2 键盘监听、五次多项式轨迹规划（80 点）并下发 Unity 画线、回传车速；
-  进程3 摄像头 YOLO 找车、与 C++ 交换坐标后发送三维预警框数据。
+  进程3 摄像头 YOLO 找车、结合雷达深度算出参考点三维坐标，校准轨迹线俯仰高度使其贴地。
 - `config.py`：全部 IP/端口/车道线默认参数集中配置（头显 IP 改这里）。
 - `network_core.py`：轨迹规划器与实时深度接收。
 - `vision_core.py`：窗口抓图、红点检测、距离读取等视觉工具。
@@ -45,7 +46,7 @@ flowchart LR
 依赖 ZLG 官方 SDK（`zlgcan.h` / `zlgcan.lib` 及 kerneldlls 运行时 DLL），需从周立功官网获取后放入工程。
 
 ### `lidar-camera/` — 雷达-相机点云投影（C++）
-速腾聚创 RoboSense Helios 16P（16 线）激光雷达点云与相机画面融合投影，算出目标三维中心点供 Unity 显示。
+速腾聚创 RoboSense Helios 16P（16 线）激光雷达点云与相机画面融合投影，算出参考目标三维坐标，供轨迹线贴地校准。
 依赖 OpenCV、Eigen、nlohmann/json（`json.hpp`），按各自官网安装后配置工程包含路径。
 
 ### `unity/` — Quest 3 头显端（Unity 2022.3.58f1 / Meta XR SDK 201.0.0）
@@ -53,7 +54,7 @@ MR 渲染端，主场景 `Assets/test2.unity`，四个接收脚本各管一路�
 - `Line.cs`（TCPLineReceiver，TCP 50001）：接收 Python 下发的 80 点轨迹，LineRenderer 渲染轨迹线，
   支持 HUD 跟随与钉地两种模式、航向重校准与清屏命令。
 - `Speed.cs`（TCPSpeedReceiver，TCP 50002）：接收实时车速并显示。
-- `LiDARSimpleTracker.cs`（UDP 5005）：接收目标三维坐标，渲染预警框/标记。
+- `LiDARSimpleTracker.cs`（UDP 5005）：接收校准参考点三维坐标，辅助轨迹线贴地对齐。
 - `Quest3CameraTCP.cs`（TCP 50000）：头显相机画面回传上位机，供投屏纠偏。
 用 Unity Hub 打开 `unity/` 文件夹，按 `Packages/manifest.json` 自动还原包依赖，
 构建 Android APK 后装到 Quest 3；头显与上位机同局域网，IP 在 `python/config.py` 配置。
@@ -83,7 +84,7 @@ pip install -r requirements.txt
 python python/main.py
 ```
 
-验证：头显先看到轨迹线 → 键盘调参线跟随变化 → 车速数字跳动 → 前方有车出现预警框。
+验证：头显先看到轨迹线 → 键盘调参线跟随变化 → 车速数字跳动 → YOLO 校准生效后轨迹线贴合地面。
 
 环境：Windows（win32gui/win32file 抓 Meta Casting 投屏窗口）、Python 3.10+、NVIDIA GPU 可选。
 

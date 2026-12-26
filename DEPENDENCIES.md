@@ -32,6 +32,8 @@ pip install -r requirements.txt
 - 激光雷达默认 IPv4 见 `lidar-camera/information.txt`，按现场设备修改。
 - Visual Studio 2022，Release x64。
 
-## Unity 头显端
-不在本仓库：见 https://github.com/Juicy0715/Final_VR4 ，Unity 打开工程后
-按 Packages/manifest.json 自动还原包依赖。
+## Unity 头显端（unity/）
+- Unity 2022.3.58f1（见 unity/ProjectSettings/ProjectVersion.txt）
+- 包依赖见 unity/Packages/manifest.json：Meta XR SDK All 201.0.0、XR Oculus 4.5.4、
+  TextMeshPro 3.0.7 等，Unity 打开工程自动还原；TextMesh Pro 资源首次打开时按提示导入。
+- 构建目标 Android，装到 Quest 3；与上位机同局域网。

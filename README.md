@@ -57,4 +57,6 @@ python python/main.py
 ## 依赖与说明
 第三方依赖（ZLG SDK、OpenCV、Eigen、nlohmann/json、yolov8n.pt）未随仓库分发，
 获取方式与放置位置见 [DEPENDENCIES.md](DEPENDENCIES.md)。
-Unity 头显端工程不在本仓库，见 [Final_VR4](https://github.com/Juicy0715/Final_VR4)。
+Unity 头显端工程在 `unity/` 目录（Unity 2022.3.58f1，Meta XR SDK 201.0.0）：用 Unity Hub 打开
+`unity/` 文件夹，按 Packages/manifest.json 自动还原包依赖，主场景为 `Assets/test2.unity`，
+构建 Android APK 后装到 Quest 3；头显与上位机同局域网，IP 在 `python/config.py` 配置。

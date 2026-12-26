@@ -1,4 +1,4 @@
-# MR_Trajectory_HUD — MR 智能车轨迹 HUD 系统（团队项目整合版）
+# MR_Trajectory_HUD — MR 智能车轨迹 HUD 系统
 
 把 RoboSense Helios 16P 激光雷达、摄像头、CAN 总线和 Quest 3 头显串起来的一套实车 MR（混合现实）系统：
 车辆周围目标的三维位置、规划轨迹线和实时车速，被实时渲染进驾驶员的头显画面。

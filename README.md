@@ -40,6 +40,16 @@
 速腾聚创 RoboSense Helios 16P（16 线）激光雷达点云与相机画面融合投影，算出目标三维中心点供 Unity 显示。
 依赖 OpenCV、Eigen、nlohmann/json（`json.hpp`），按各自官网安装后配置工程包含路径。
 
+### `unity/` — Quest 3 头显端（Unity 2022.3.58f1 / Meta XR SDK 201.0.0）
+MR 渲染端，主场景 `Assets/test2.unity`，四个接收脚本各管一路数据：
+- `Line.cs`（TCPLineReceiver，TCP 50001）：接收 Python 下发的 80 点轨迹，LineRenderer 渲染轨迹线，
+  支持 HUD 跟随与钉地两种模式、航向重校准与清屏命令。
+- `Speed.cs`（TCPSpeedReceiver，TCP 50002）：接收实时车速并显示。
+- `LiDARSimpleTracker.cs`（UDP 5005）：接收目标三维坐标，渲染预警框/标记。
+- `Quest3CameraTCP.cs`（TCP 50000）：头显相机画面回传上位机，供投屏纠偏。
+用 Unity Hub 打开 `unity/` 文件夹，按 `Packages/manifest.json` 自动还原包依赖，
+构建 Android APK 后装到 Quest 3；头显与上位机同局域网，IP 在 `python/config.py` 配置。
+
 ### `archive/legacy-python/` — 历史版本
 整合前的原始脚本（Cast.py / Combine_Tcp2.py / Udp_quest.py），保留备查，新开发请用 `python/`。
 
@@ -57,6 +67,3 @@ python python/main.py
 ## 依赖与说明
 第三方依赖（ZLG SDK、OpenCV、Eigen、nlohmann/json、yolov8n.pt）未随仓库分发，
 获取方式与放置位置见 [DEPENDENCIES.md](DEPENDENCIES.md)。
-Unity 头显端工程在 `unity/` 目录（Unity 2022.3.58f1，Meta XR SDK 201.0.0）：用 Unity Hub 打开
-`unity/` 文件夹，按 Packages/manifest.json 自动还原包依赖，主场景为 `Assets/test2.unity`，
-构建 Android APK 后装到 Quest 3；头显与上位机同局域网，IP 在 `python/config.py` 配置。

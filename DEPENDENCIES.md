@@ -18,6 +18,10 @@ pip install -r requirements.txt
 - Visual Studio 2022，x64，链接 ws2_32.lib 与 zlgcan.lib。
 
 ## 雷达-相机点云投影（lidar-camera/）
+- 硬件：速腾聚创 RoboSense Helios 16P（16 线机械式激光雷达，代码中 `LidarType::RSHELIOS_16P`，
+  MSOP 端口 6699、DIFOP 端口 7788）
+- RoboSense 官方驱动 rs_driver：从 https://github.com/RoboSense-LiDAR/rs_driver 获取，
+  按其文档编译后把头文件与库配置进工程（`robosense::lidar` 命名空间即来自该驱动）。
 - OpenCV 与 Eigen：推荐 vcpkg 安装
   ```powershell
   vcpkg install opencv:x64-windows eigen3:x64-windows

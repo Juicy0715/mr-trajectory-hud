@@ -1,8 +1,10 @@
 # MR_Trajectory_HUD — MR 智能车轨迹 HUD 系统（团队项目整合版）
 
-把激光雷达、摄像头、CAN 总线和 Quest 3 头显串起来的一套实车 MR（混合现实）系统：
+把 RoboSense Helios 16P 激光雷达、摄像头、CAN 总线和 Quest 3 头显串起来的一套实车 MR（混合现实）系统：
 车辆周围目标的三维位置、规划轨迹线和实时车速，被实时渲染进驾驶员的头显画面。
 
+> 本仓库为团队项目的整合整理版，源自团队仓库 [ASH99119/Mr-python-](https://github.com/ASH99119/Mr-python-)，
+> 由参与成员 Juice 整合碎片化版本、清理第三方依赖与缓存后上传。原仓库的多个版本目录
 > （原代码 / 重构后代码优化 / 重构后模块化后）在此合并为单一结构，历史版本保留在 `archive/`。
 
 ## 系统架构
@@ -35,7 +37,7 @@
 依赖 ZLG 官方 SDK（`zlgcan.h` / `zlgcan.lib` 及 kerneldlls 运行时 DLL），需从周立功官网获取后放入工程。
 
 ### `lidar-camera/` — 雷达-相机点云投影（C++）
-速腾激光雷达点云与相机画面融合投影，算出目标三维中心点供 Unity 显示。
+速腾聚创 RoboSense Helios 16P（16 线）激光雷达点云与相机画面融合投影，算出目标三维中心点供 Unity 显示。
 依赖 OpenCV、Eigen、nlohmann/json（`json.hpp`），按各自官网安装后配置工程包含路径。
 
 ### `archive/legacy-python/` — 历史版本

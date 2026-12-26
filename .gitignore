@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# 模型权重（自行下载）
+*.pt
+# Visual Studio
+.vs/
+*.user
+*.suo
+x64/
+Debug/
+Release/
+*.obj
+*.pdb
+*.ilk
+*.idb
+# 第三方依赖（自行安装，勿提交）
+depends/
+kerneldlls/
+json.hpp
+zlgcan.h
+zlgcan.lib
+# 系统
+.DS_Store
+Thumbs.db

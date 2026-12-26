@@ -1,0 +1,33 @@
+# 依赖清单
+
+本仓库只包含团队自有源码。以下第三方依赖请按官方渠道获取，不要从不明来源下载 DLL。
+
+## Python 中枢（python/）
+```bash
+pip install -r requirements.txt
+```
+- numpy / opencv-python / ultralytics / pynput / pywin32
+- YOLOv8n 权重 `yolov8n.pt`：ultralytics 首次运行自动下载，或从
+  https://github.com/ultralytics/assets/releases 获取后放到 `python/` 目录。
+- 运行环境 Windows（win32gui 抓 Meta Casting 投屏窗口）；NVIDIA GPU 可选。
+
+## CAN 车速采集（can/）
+- 硬件：周立功 ZLG USBCAN-4E-U（设备类型号 31）
+- ZLG 官方 SDK：从周立功（zlg.cn）下载 ZLGCAN 开发包，取 `zlgcan.lib` 与
+  kerneldlls 运行时 DLL 放到工程输出目录；`zlgcan.h` 已随源码提供（厂商头文件）。
+- Visual Studio 2022，x64，链接 ws2_32.lib 与 zlgcan.lib。
+
+## 雷达-相机点云投影（lidar-camera/）
+- OpenCV 与 Eigen：推荐 vcpkg 安装
+  ```powershell
+  vcpkg install opencv:x64-windows eigen3:x64-windows
+  ```
+  或从 opencv.org / eigen.tuxfamily.org 下载后在工程里配置包含目录与库目录。
+- nlohmann/json：单头文件，从 https://github.com/nlohmann/json/releases
+  下载 `json.hpp` 放到 `lidar-camera/` 目录。
+- 激光雷达默认 IPv4 见 `lidar-camera/information.txt`，按现场设备修改。
+- Visual Studio 2022，Release x64。
+
+## Unity 头显端
+不在本仓库：见 https://github.com/Juicy0715/Final_VR4 ，Unity 打开工程后
+按 Packages/manifest.json 自动还原包依赖。

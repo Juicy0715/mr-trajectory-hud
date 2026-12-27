@@ -57,7 +57,9 @@ MR 渲染端，主场景 `Assets/test2.unity`，四个接收脚本各管一路�
 - `LiDARSimpleTracker.cs`（UDP 5005）：接收校准参考点三维坐标，辅助轨迹线贴地对齐。
 - `Quest3CameraTCP.cs`（TCP 50000）：头显相机画面回传上位机，供投屏纠偏。
 用 Unity Hub 打开 `unity/` 文件夹，按 `Packages/manifest.json` 自动还原包依赖，
-构建 Android APK 后装到 Quest 3；头显与上位机同局域网，IP 在 `python/config.py` 配置。
+构建 Android APK 后装到 Quest 3；也可直接下载打包好的 APK：
+[Releases v1.0](https://github.com/Juicy0715/mr-trajectory-hud/releases/tag/v1.0)（Radar_ALL.apk）。
+头显与上位机同局域网，IP 在 `python/config.py` 配置。
 
 ### `archive/legacy-python/` — 历史版本
 整合前的原始脚本（Cast.py / Combine_Tcp2.py / Udp_quest.py），保留备查，新开发请用 `python/`。
